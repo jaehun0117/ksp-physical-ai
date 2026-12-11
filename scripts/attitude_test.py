@@ -94,7 +94,13 @@ def calibrate(io, umax):
         samples.append((ut, io.to_body(f_nr), io.w_body()))
     io.set_axes(0.0, 0.0, 0.0)
     if abs(w_end[0]) < 0.02:
-        raise RuntimeError("보정 실패: 피치 펄스에 기체가 거의 반응하지 않았습니다(반작용 휠/자세 제어 장치 확인).")
+        diag = getattr(io, "diag", lambda: "")()
+        raise RuntimeError(
+            "보정 실패: 피치 펄스에 기체가 거의 반응하지 않았습니다.\n"
+            f"  펄스 {u0}, 경과 게임시간 {ut - t0:.2f}초, 끝 각속도 "
+            f"({w_end[0]:+.4f}, {w_end[1]:+.4f}, {w_end[2]:+.4f}) rad/s\n"
+            f"  {diag}\n"
+            "  확인: 시간 가속이 1배인지, 전력(배터리)이 남았는지, 자세 제어 장치가 켜져 있는지.")
     p = math.copysign(1.0, w_end[0] / u0)
     score = 0.0
     scale = 0.0
@@ -183,8 +189,30 @@ class KrpcIO:
         t0 = self.time.time()
         while self._ut() == self._last_ut and self.time.time() - t0 < 1.0:
             self.time.sleep(0.003)
+        if self._ut() == self._last_ut:
+            self._stall = getattr(self, "_stall", 0) + 1
+            if self._stall >= 3:
+                raise RuntimeError("게임 시간이 흐르지 않습니다(일시정지이거나 비행 화면이 아닙니다).")
+        else:
+            self._stall = 0
         self._last_ut = self._ut()
         return self._last_ut
+
+    def diag(self):
+        """실패 원인 추정용 상태 요약."""
+        out = []
+        for label, fn in [
+            ("시간가속", lambda: self.sc.warp_rate),
+            ("SAS", lambda: self.ctl.sas),
+            ("전력", lambda: "%.0f/%.0f" % (self.v.resources.amount("ElectricCharge"),
+                                          self.v.resources.max("ElectricCharge"))),
+            ("가용 토크", lambda: self.v.available_torque),
+        ]:
+            try:
+                out.append(f"{label}={fn()}")
+            except Exception as e:  # 이름이 달라도 시험은 계속
+                out.append(f"{label}=확인불가({type(e).__name__})")
+        return ", ".join(out)
 
     def w_body(self):
         return tuple(self._w())
