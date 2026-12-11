@@ -33,7 +33,7 @@ Kerbal Space Program(KSP)을 **실물 입력장치(가변저항 조이스틱·�
 | v3 | 81.5 × 68.9 km (이심률 0.009) | 종료 조건이 너무 느슨, 근지점이 대기권 아래 (터미널 출력 기준) |
 | v3.1 | **78.5 × 75.9 km** (이심률 약 0.002) | 근지점이 대기권 위, 로그 [`logs/ascent_v3_1_success.csv`](logs/ascent_v3_1_success.csv) |
 
-자세한 실험 기록은 [docs/progress.md](docs/progress.md), 하드웨어 후보는 [docs/hardware.md](docs/hardware.md)를 보세요.
+자세한 실험 기록은 [docs/progress.md](docs/progress.md), 하드웨어 후보는 [docs/hardware.md](docs/hardware.md), **새 컴퓨터에서 환경을 구축하는 방법은 [docs/setup-guide.md](docs/setup-guide.md)** 를 보세요.
 
 ## 실행 방법
 
