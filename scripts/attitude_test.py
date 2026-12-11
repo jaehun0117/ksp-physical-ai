@@ -174,7 +174,7 @@ class KrpcIO:
         fl = self.v.flight(self.nr)
         c = self.conn
         self._ut = c.add_stream(getattr, self.sc, "ut")
-        self._w = c.add_stream(self.v.angular_velocity, self.vrf)
+        self._w = c.add_stream(self.v.angular_velocity, self.nr)  # 기체 자신의 좌표계에서는 항상 0이라 관성계 기준으로 읽는다
         self._vel = c.add_stream(getattr, fl, "velocity")
         self._pos = c.add_stream(self.v.position, self.nr)
         self._last_ut = self._ut()
@@ -215,7 +215,7 @@ class KrpcIO:
         return ", ".join(out)
 
     def w_body(self):
-        return tuple(self._w())
+        return tuple(self.sc.transform_direction(tuple(self._w()), self.nr, self.vrf))
 
     def to_body(self, d_nr):
         return tuple(self.sc.transform_direction(tuple(d_nr), self.nr, self.vrf))
