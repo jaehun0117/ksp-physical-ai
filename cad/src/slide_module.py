@@ -22,8 +22,8 @@ P = dict(
     board_L=60.0, board_W=21.0,   # MEASURED
     hole_dx=53.0, hole_dy=15.0, hole_d=3.0,  # MEASURED (centre spacing read as such)
     board_T=2.0, body_H=7.0,      # MEASURED
-    stem_w_low=5.0, stem_w_up=4.0, stem_low_h=9.0, stem_t=1.0,  # MEASURED
-    cap_L=25.0, cap_W=11.0, cap_H=10.0, cap_gap=19.0,  # MEASURED (gap 18~20)
+    stem_w_low=5.0, stem_w_up=4.0, stem_low_h=3.8, stem_t=1.0,  # MEASURED (step height 3.8 above body top, 2026-12-18)
+    cap_L=25.0, cap_W=11.0, cap_H=10.0, cap_gap=14.8,  # MEASURED 2026-12-18: body top -> cap bottom 14.8 (old 19 was from board bottom?)
     # servo MG996R-like
     sv_L=40.3, sv_W=20.0, sv_total_L=53.6,   # drawing 40.3/20/53.6, user 40.3/20
     sv_axis_from_end=10.0,                   # MEASURED (10 + 30)
