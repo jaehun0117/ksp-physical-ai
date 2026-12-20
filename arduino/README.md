@@ -26,6 +26,7 @@
 | `slide_hold_test` | 지정한 각도에서 멈춰 값 확인 (Enter로 한 단계씩) |
 | `slide_find_center` | 슬라이드 값 되먹임으로 중앙(adc 512)을 찾음 |
 | `slide_sweep` | 펄스 폭을 1360~1530 µs로 올렸다 내리며 유격(히스테리시스) 측정 |
+| `throttle_link` | PC가 보낸 목표 스로틀(`T500` 등)을 서보+슬라이드 되먹임으로 맞추고 슬라이드 값을 50 Hz로 돌려줌. 사용법과 실제 KSP 연결 결과는 `docs/throttle-link.md` |
 | `slide_step_ctl` | **동결본**: 열린 루프·닫힌 루프 계단 응답 측정과 되먹임 제어 |
 
 배선: 서보 신호 D9, 슬라이드 OUT → A0, 슬라이드 VCC → Uno 5V, GND 공통. 시리얼 115200.
